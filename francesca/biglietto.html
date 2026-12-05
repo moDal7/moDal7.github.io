@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Biglietto · Per Palla</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+  <style>
+    @page { size: 105mm 148mm; margin: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    body { background: #d9d4c7; padding: 10mm 0; }
+    .note {
+      max-width: 105mm; margin: 0 auto 6mm; font-size: 13px; color: #333; line-height: 1.4;
+    }
+    .card {
+      position: relative;
+      width: 105mm; height: 148mm;
+      margin: 0 auto;
+      overflow: hidden;
+      background:
+        radial-gradient(120% 60% at 50% -10%, #1f7a50 0%, rgba(31,122,80,0) 60%),
+        linear-gradient(180deg, #0f3d2e 0%, #0b2e22 100%);
+      color: #fff6e6;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      padding: 9mm 8mm 8mm;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,.25);
+    }
+    .leaf { position: absolute; width: 70mm; height: 28mm; color: #1d6a43; opacity: .9; }
+    .leaf.a { top: -6mm; left: -30mm; transform: rotate(30deg); }
+    .leaf.b { top: 8mm; right: -34mm; transform: rotate(150deg); color: #145238; }
+    .leaf.c { bottom: 10mm; left: -36mm; transform: rotate(-25deg); color: #145238; }
+    .leaf.d { bottom: -8mm; right: -30mm; transform: rotate(-145deg); }
+    .card > *:not(.leaf) { position: relative; z-index: 1; }
+    .kicker {
+      font-size: 7.5pt; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      padding: 1.2mm 3mm; border-radius: 99px; border: .35mm solid rgba(255,246,230,.5);
+      background: rgba(255,246,230,.1);
+    }
+    h1 {
+      font-size: 34pt; line-height: .9; font-weight: 800; letter-spacing: -.03em;
+      color: #ffc93c; text-shadow: 1.2mm 1.2mm 0 #14110f;
+      margin-top: 3mm;
+    }
+    .lock { font-size: 11pt; font-weight: 700; margin-top: 2mm; }
+    .qr {
+      background: #fff; border: .8mm solid #14110f; border-radius: 4mm;
+      box-shadow: 1.6mm 1.6mm 0 #14110f;
+      padding: 2.5mm; width: 48mm; height: 48mm;
+    }
+    .qr img { display: block; width: 100%; height: 100%; }
+    .steps {
+      font-size: 11pt; font-weight: 800; color: #14110f; background: #ffc93c;
+      border: .6mm solid #14110f; border-radius: 99px; padding: 1.5mm 4mm;
+    }
+    .fine { font-size: 8.5pt; line-height: 1.35; opacity: .9; }
+    .sign { font-size: 9pt; font-weight: 800; }
+    @media print {
+      body { background: none; padding: 0; }
+      .note { display: none; }
+      .card { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <p class="note">
+    Biglietto in formato A6 (10,5 × 14,8 cm). Stampa a <b>dimensione reale</b> (100%), con la grafica di sfondo attiva.
+    Prima di stampare, inquadra il QR col telefono per sicurezza.
+  </p>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="leaf" viewBox="0 0 300 120">
+        <path d="M4 60 C 60 2, 200 -4, 296 52 C 200 116, 70 120, 4 60 Z" fill="currentColor"/>
+        <path d="M4 60 C 100 57, 200 55, 296 52" stroke="rgba(0,0,0,.22)" stroke-width="3" fill="none"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="card">
+    <svg class="leaf a"><use href="#leaf"/></svg>
+    <svg class="leaf b"><use href="#leaf"/></svg>
+    <svg class="leaf c"><use href="#leaf"/></svg>
+    <svg class="leaf d"><use href="#leaf"/></svg>
+
+    <p class="kicker">🎅 Secret Santa · Edición Perreo</p>
+    <div>
+      <h1>PeR<br>PaLLa</h1>
+      <p class="lock">🔒 Questo regalo è bloccato.</p>
+    </div>
+    <div class="qr"><img src="qr.svg" alt="QR code del quiz"></div>
+    <p class="steps">Inquadra · Rispondi · Perrea</p>
+    <p class="fine">Non aprire il pacchetto finché il quiz non te lo dice.<br>Sì, ce ne accorgiamo.</p>
+    <p class="sign">— il tuo Secret Santa</p>
+  </div>
+</body>
+</html>

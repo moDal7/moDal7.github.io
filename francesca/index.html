@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0f3d2e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Per Palla 🎁</title>
+  <meta name="description" content="Un quiz. Un regalo. Niente scorciatoie.">
+  <meta property="og:title" content="Per Palla 🎁">
+  <meta property="og:description" content="Un quiz. Un regalo. Niente scorciatoie.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="intro">
+
+  <!-- foglie di banano decorative -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="leaf" viewBox="0 0 300 120">
+        <path d="M4 60 C 60 2, 200 -4, 296 52 C 200 116, 70 120, 4 60 Z" fill="currentColor"/>
+        <path d="M4 60 C 100 57, 200 55, 296 52" stroke="rgba(0,0,0,.22)" stroke-width="3" fill="none"/>
+        <path d="M60 58 L44 26 M100 57 L86 14 M140 56 L128 10 M180 55 L172 12 M220 54 L216 22 M258 53 L256 34
+                 M60 59 L46 92 M100 58 L88 104 M140 57 L130 110 M180 56 L174 106 M220 55 L216 94 M258 53 L256 76"
+              stroke="rgba(0,0,0,.16)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+  <div class="leaves" aria-hidden="true">
+    <svg class="leaf l1"><use href="#leaf"/></svg>
+    <svg class="leaf l2"><use href="#leaf"/></svg>
+    <svg class="leaf l3"><use href="#leaf"/></svg>
+    <svg class="leaf l4"><use href="#leaf"/></svg>
+  </div>
+  <div class="strobe-layer" aria-hidden="true"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <button id="mute" class="mute" type="button" aria-label="Musica on/off" aria-pressed="false">🔊</button>
+
+  <main class="app">
+
+    <!-- INTRO -->
+    <section class="screen intro" data-screen="intro">
+      <p class="kicker">🎅 Secret Santa · Edición Perreo</p>
+      <h1 class="display">¡EY,<br>PaLLa!</h1>
+
+      <svg class="chairs" viewBox="0 0 240 150" aria-hidden="true">
+        <defs>
+          <g id="chair" stroke="#14110f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+            <ellipse cx="60" cy="143" rx="50" ry="5" fill="rgba(0,0,0,.25)" stroke="none"/>
+            <path d="M14 90 L24 90 L16 140 L6 140 Z" fill="#f4f1ea"/>
+            <path d="M96 90 L106 90 L114 140 L104 140 Z" fill="#f4f1ea"/>
+            <path d="M34 90 L42 90 L38 132 L30 132 Z" fill="#e7e2d8"/>
+            <path d="M78 90 L86 90 L90 132 L82 132 Z" fill="#e7e2d8"/>
+            <path d="M30 22 Q60 6 90 22 L88 74 L32 74 Z" fill="#fff"/>
+            <path d="M45 30 L46 64 M60 26 L60 64 M75 30 L74 64" stroke-width="5"/>
+            <path d="M30 40 Q16 52 20 78 L28 78 Q26 56 33 48 Z" fill="#fff"/>
+            <path d="M90 40 Q104 52 100 78 L92 78 Q94 56 87 48 Z" fill="#fff"/>
+            <path d="M16 76 L104 76 L110 90 L10 90 Z" fill="#fff"/>
+          </g>
+        </defs>
+        <use href="#chair"/>
+        <use href="#chair" transform="translate(240 0) scale(-1 1)"/>
+      </svg>
+
+      <p class="lead">Il tuo Secret Santa ti ha fatto un regalo.<br><strong>Ma mica te lo regala così.</strong></p>
+
+      <div class="card rules">
+        <h2>Le regole</h2>
+        <ul>
+          <li><span class="ico">🎯</span><span>10 domande, 1 punto l'una (una vale doppio)</span></li>
+          <li><span class="ico">🔓</span><span>Servono almeno <b>7 punti</b> per aprire il regalo</span></li>
+          <li><span class="ico">📞</span><span>Un jolly: <b>Chiedi a Seba &amp; Ele</b>, una volta sola</span></li>
+          <li><span class="ico">🙅‍♀️</span><span>Il pacchetto resta chiuso fino alla fine. Ti vediamo.</span></li>
+        </ul>
+      </div>
+
+      <button id="start" class="btn" type="button">¡Dale! 🔥</button>
+      <p class="hint">🔊 Alza il volume e togli il silenzioso</p>
+
+      <div id="intro-back" class="back" hidden>
+        <p>Bentornata. Il regalo l'hai già sbloccato 😌</p>
+        <button id="to-reveal" class="btn secondary" type="button">Rivedi la sorpresa 💿</button>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="screen quiz" data-screen="quiz" hidden>
+      <header class="topbar">
+        <div class="progress">
+          <span id="q-num" class="qnum">1/10</span>
+          <div id="q-dots" class="dots"></div>
+        </div>
+        <div id="score-pill" class="pill" aria-label="Punti">⚽ <span id="q-score">0</span></div>
+      </header>
+
+      <div class="card qcard">
+        <p id="q-cat" class="chip"></p>
+        <p id="q-who" class="who" hidden></p>
+        <h2 id="q-text" class="qtext"></h2>
+      </div>
+
+      <div id="joker-banner" class="joker-banner" hidden role="status">
+        <p id="jk-title" class="jk-title">📞 Seba &amp; Ele in linea: mostragli la domanda!</p>
+        <div class="jk-row">
+          <div class="jk-track"><div id="jk-bar" class="jk-bar"></div></div>
+          <span id="jk-time" class="jk-time">30s</span>
+        </div>
+        <p class="jk-hint">Non sono lì? Chiamali. Vocale. Piccione viaggiatore.</p>
+      </div>
+
+      <div id="q-answers" class="answers"></div>
+
+      <div id="feedback" class="feedback" hidden role="status" aria-live="polite">
+        <p id="fb-title" class="fb-title"></p>
+        <p id="fb-msg" class="fb-msg"></p>
+      </div>
+
+      <div class="actions">
+        <button id="joker" class="btn ghost" type="button">📞 Chiedi a Seba &amp; Ele</button>
+        <button id="next" class="btn" type="button" hidden>Avanti →</button>
+      </div>
+    </section>
+
+    <!-- SFIDA: passa il telefono -->
+    <section class="screen center" data-screen="handoff-duel" hidden>
+      <p class="kicker">⚔️ Sfida speciale · vale doppio</p>
+      <h1 class="display sm">PaLLa<br><span class="vs">vs</span><br>SeBA &amp; eLE</h1>
+      <div class="card">
+        <p>Passa il telefono a <b>Sebastiano</b> ed <b>Eleonora</b>: rispondono prima loro, <b>in segreto</b>.</p>
+        <p>Poi tocca a te. Se tu indovini e loro no: <b>+2</b>. Se indovinate tutti: +1. Se sbagli solo tu… lo sapranno tutti.</p>
+        <p class="small">Palla, girati. 🙈</p>
+      </div>
+      <button id="duel-start" class="btn" type="button">Siamo Seba &amp; Ele 👋</button>
+    </section>
+
+    <!-- SFIDA: ridai il telefono -->
+    <section class="screen center" data-screen="handoff-back" hidden>
+      <div class="big-emoji">🤐</div>
+      <h1 class="display sm">Risposta segreta salvata</h1>
+      <div class="card"><p>Ora ridate il telefono a <b>Palla</b>.<br>E niente facce sospette.</p></div>
+      <button id="duel-back" class="btn" type="button">Sono Palla, dammi qua 👑</button>
+    </section>
+
+    <!-- PUNTEGGIO -->
+    <section class="screen center" data-screen="result" hidden>
+      <p id="res-title" class="kicker">🥁 Calcolo il punteggio…</p>
+      <div class="score-big"><span id="res-num">0</span><small id="res-max">su 11</small></div>
+    </section>
+
+    <!-- NON BASTA -->
+    <section class="screen" data-screen="fail" hidden>
+      <div class="big-emoji">💀</div>
+      <h1 class="display sm">AY, BeNDiTO…</h1>
+      <p id="fail-score" class="lead"></p>
+      <p class="lead">Ma il tuo Secret Santa è magnanimo. C'è una <b>prova di riserva</b>.</p>
+      <div class="card challenge">
+        <p class="chip">🕺 Prova di riserva</p>
+        <h2>10 secondi di PERREO davanti a Seba &amp; Ele</h2>
+        <p>Loro fanno da giuria. Se approvano <b>entrambi</b>, il regalo è tuo.</p>
+      </div>
+      <button id="accept" class="btn" type="button">Accetto la sfida 🔥</button>
+      <button id="retry" class="btn secondary" type="button">Preferisco rifare il quiz 🐔</button>
+    </section>
+
+    <!-- PERREO -->
+    <section class="screen center" data-screen="perreo" hidden>
+      <div id="pr-ready" class="stack">
+        <div class="big-emoji">🕺</div>
+        <h1 class="display sm">PRoVA Di RiSeRVA</h1>
+        <div class="card">
+          <p>Mettiti davanti a <b>Seba &amp; Ele</b>. Quando premi <b>VIA</b>: 3 secondi per prepararti, poi <b>10 secondi di perreo</b>. Senza pietà.</p>
+          <p class="small">Seba &amp; Ele non ci sono? Videochiamata. Non si scappa.</p>
+        </div>
+        <button id="go" class="btn" type="button">VIA 🔊</button>
+      </div>
+      <div id="pr-live" class="stack" hidden>
+        <div id="pr-big" class="countdown">3</div>
+        <p id="pr-sub" class="pr-sub">Preparati…</p>
+      </div>
+    </section>
+
+    <!-- GIURIA -->
+    <section class="screen" data-screen="jury" hidden>
+      <p class="kicker">⚖️ La giuria</p>
+      <h1 class="display sm">Seba &amp; Ele, votate.</h1>
+      <p class="lead">Siate onesti. (Ma non troppo.)</p>
+      <div class="judges">
+        <div class="card judge" data-judge="seba">
+          <h3>Sebastiano</h3>
+          <div class="votes">
+            <button class="vote yes" type="button" data-v="yes">🔥 Aprobado</button>
+            <button class="vote no" type="button" data-v="no">🥶 Bocciata</button>
+          </div>
+        </div>
+        <div class="card judge" data-judge="ele">
+          <h3>Eleonora</h3>
+          <div class="votes">
+            <button class="vote yes" type="button" data-v="yes">🔥 Aprobado</button>
+            <button class="vote no" type="button" data-v="no">🥶 Bocciata</button>
+          </div>
+        </div>
+      </div>
+      <div id="jury-verdict" class="card verdict" hidden role="status">
+        <p id="jv-msg"></p>
+        <button id="again" class="btn" type="button">Riprovo 🔥</button>
+      </div>
+    </section>
+
+    <!-- SBLOCCATO -->
+    <section class="screen center" data-screen="win" hidden>
+      <div class="big-emoji">🔓</div>
+      <h1 id="win-title" class="display sm">¡WePA!</h1>
+      <p id="win-msg" class="lead"></p>
+      <div class="card gift">
+        <p class="gift-emoji">🎁</p>
+        <p><b>Puoi aprire il regalo.</b><br>Sì, adesso. Dai.</p>
+      </div>
+      <button id="opened" class="btn" type="button">L'ho aperto! 😍</button>
+    </section>
+
+    <!-- SORPRESA -->
+    <section class="screen reveal" data-screen="reveal" hidden>
+      <div class="vinyl" aria-hidden="true"><div class="vinyl-label"><span>DtMF</span></div></div>
+      <p class="kicker">In vinile 💿</p>
+      <h1 class="display sm album">DeBÍ TiRAR<br>MáS FOToS</h1>
+
+      <div class="card letter">
+        <p class="hello">Feliz Navidad, Palla! 🎄</p>
+        <p>Da una che era ai <b>posti VIP</b> ci si aspetta almeno la copia fisica. Certi dischi vanno ascoltati mentre girano.</p>
+        <p>Mettilo su, alza il volume e perrea fino a Capodanno. 💙</p>
+        <p class="sign">— Il tuo Secret Santa 🎅<br><span class="small">(sì, prima o poi ci arrivi)</span></p>
+      </div>
+
+      <p class="label-sm">Giradischi lontano? Intanto da qui:</p>
+      <div id="spotify" class="spotify"></div>
+
+      <div class="card mission">
+        <p class="chip">📸 Ultima missione</p>
+        <p>Fatti una foto col vinile. Poi non dire che non te l'avevamo detto: <i>debí tirar más fotos</i>.</p>
+      </div>
+
+      <button id="replay" class="btn secondary" type="button">Rifai il quiz</button>
+    </section>
+
+  </main>
+
+  <script src="beat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
